@@ -12,10 +12,11 @@ type Link struct {
 // LLMConfig holds all configuration for LLM services
 type LLMConfig struct {
 	// API keys for each provider
-	AnthropicAPIKey string
-	OpenAIAPIKey    string
-	GeminiAPIKey    string
-	FireworksAPIKey string
+	AnthropicAPIKey  string
+	OpenAIAPIKey     string
+	GeminiAPIKey     string
+	FireworksAPIKey  string
+	NeuralwattAPIKey string
 
 	// Gateway is the base URL of the LLM gateway (optional)
 	Gateway string

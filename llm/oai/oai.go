@@ -20,8 +20,9 @@ const (
 	DefaultMaxTokens = 8192
 
 	OpenAIURL    = "https://api.openai.com/v1"
-	FireworksURL = "https://api.fireworks.ai/inference/v1"
-	CerebrasURL  = "https://api.cerebras.ai/v1"
+	FireworksURL   = "https://api.fireworks.ai/inference/v1"
+	CerebrasURL    = "https://api.cerebras.ai/v1"
+	NeuralwattURL  = "https://api.neuralwatt.com/v1"
 	LlamaCPPURL  = "http://host.docker.internal:1234/v1"
 	TogetherURL  = "https://api.together.xyz/v1"
 	GeminiURL    = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -30,9 +31,10 @@ const (
 
 	// Environment variable names for API keys
 	OpenAIAPIKeyEnv    = "OPENAI_API_KEY"
-	FireworksAPIKeyEnv = "FIREWORKS_API_KEY"
-	CerebrasAPIKeyEnv  = "CEREBRAS_API_KEY"
-	TogetherAPIKeyEnv  = "TOGETHER_API_KEY"
+	FireworksAPIKeyEnv   = "FIREWORKS_API_KEY"
+	CerebrasAPIKeyEnv    = "CEREBRAS_API_KEY"
+	TogetherAPIKeyEnv    = "TOGETHER_API_KEY"
+	NeuralwattAPIKeyEnv  = "NEURALWATT_API_KEY"
 	GeminiAPIKeyEnv    = "GEMINI_API_KEY"
 	MistralAPIKeyEnv   = "MISTRAL_API_KEY"
 	MoonshotAPIKeyEnv  = "MOONSHOT_API_KEY"
@@ -228,6 +230,14 @@ var (
 		APIKeyEnv: CerebrasAPIKeyEnv,
 	}
 
+	Qwen3CoderNeuralwatt = Model{
+		UserName:           "qwen3-coder-neuralwatt",
+		ModelName:          "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+		URL:                NeuralwattURL,
+		APIKeyEnv:          NeuralwattAPIKeyEnv,
+		UseSimplifiedPatch: true,
+	}
+
 	Qwen3Coder30Fireworks = Model{
 		UserName:           "qwen3-coder-30-fireworks",
 		ModelName:          "accounts/fireworks/models/qwen3-30b-a3b",
@@ -350,6 +360,7 @@ var ModelsRegistry = []Model{
 	Qwen3CoderFireworks,
 	Qwen3Coder30Fireworks,
 	Qwen3CoderCerebras,
+	Qwen3CoderNeuralwatt,
 	ZaiGLM45CoderFireworks,
 	GLM4P6Fireworks,
 	GPTOSS120B,

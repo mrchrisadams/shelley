@@ -1425,3 +1425,64 @@ func TestServiceDo(t *testing.T) {
 		t.Errorf("resp.Usage.OutputTokens = %d, expected 20", resp.Usage.OutputTokens)
 	}
 }
+
+func TestNeuralwattModelRegistered(t *testing.T) {
+	// Verify model is in registry
+	found := false
+	for _, m := range ModelsRegistry {
+		if m.UserName == "qwen3-coder-neuralwatt" {
+			found = true
+			// Verify model fields
+			if m.ModelName != "Qwen/Qwen3-Coder-480B-A35B-Instruct" {
+				t.Errorf("unexpected ModelName: %s", m.ModelName)
+			}
+			if m.URL != NeuralwattURL {
+				t.Errorf("unexpected URL: got %s, want %s", m.URL, NeuralwattURL)
+			}
+			if m.APIKeyEnv != NeuralwattAPIKeyEnv {
+				t.Errorf("unexpected APIKeyEnv: got %s, want %s", m.APIKeyEnv, NeuralwattAPIKeyEnv)
+			}
+			if !m.UseSimplifiedPatch {
+				t.Error("UseSimplifiedPatch should be true for Qwen3 Coder")
+			}
+			break
+		}
+	}
+	if !found {
+		t.Error("qwen3-coder-neuralwatt not found in ModelsRegistry")
+	}
+}
+
+func TestNeuralwattConstants(t *testing.T) {
+	// Verify constants are set correctly
+	if NeuralwattURL != "https://api.neuralwatt.com/v1" {
+		t.Errorf("NeuralwattURL = %q, want %q", NeuralwattURL, "https://api.neuralwatt.com/v1")
+	}
+	if NeuralwattAPIKeyEnv != "NEURALWATT_API_KEY" {
+		t.Errorf("NeuralwattAPIKeyEnv = %q, want %q", NeuralwattAPIKeyEnv, "NEURALWATT_API_KEY")
+	}
+}
+
+func TestQwen3CoderNeuralwattModel(t *testing.T) {
+	// Test the model struct directly
+	m := Qwen3CoderNeuralwatt
+
+	if m.UserName != "qwen3-coder-neuralwatt" {
+		t.Errorf("UserName = %q, want %q", m.UserName, "qwen3-coder-neuralwatt")
+	}
+	if m.ModelName != "Qwen/Qwen3-Coder-480B-A35B-Instruct" {
+		t.Errorf("ModelName = %q, want %q", m.ModelName, "Qwen/Qwen3-Coder-480B-A35B-Instruct")
+	}
+	if m.URL != NeuralwattURL {
+		t.Errorf("URL = %q, want %q", m.URL, NeuralwattURL)
+	}
+	if m.APIKeyEnv != NeuralwattAPIKeyEnv {
+		t.Errorf("APIKeyEnv = %q, want %q", m.APIKeyEnv, NeuralwattAPIKeyEnv)
+	}
+	if !m.UseSimplifiedPatch {
+		t.Error("UseSimplifiedPatch should be true")
+	}
+	if m.IsReasoningModel {
+		t.Error("IsReasoningModel should be false")
+	}
+}
