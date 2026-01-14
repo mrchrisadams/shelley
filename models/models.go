@@ -19,9 +19,10 @@ type Provider string
 const (
 	ProviderOpenAI    Provider = "OpenAI"
 	ProviderAnthropic Provider = "Anthropic"
-	ProviderFireworks Provider = "Fireworks"
-	ProviderGemini    Provider = "Gemini"
-	ProviderBuiltIn   Provider = "Built-in"
+	ProviderFireworks   Provider = "Fireworks"
+	ProviderGemini      Provider = "Gemini"
+	ProviderNeuralwatt  Provider = "Neuralwatt"
+	ProviderBuiltIn     Provider = "Built-in"
 )
 
 // Model represents a configured LLM model in Shelley
@@ -45,10 +46,11 @@ type Model struct {
 // Config holds the configuration needed to create LLM services
 type Config struct {
 	// API keys for each provider
-	AnthropicAPIKey string
-	OpenAIAPIKey    string
-	GeminiAPIKey    string
-	FireworksAPIKey string
+	AnthropicAPIKey  string
+	OpenAIAPIKey     string
+	GeminiAPIKey     string
+	FireworksAPIKey  string
+	NeuralwattAPIKey string
 
 	// Gateway is the base URL of the LLM gateway (optional)
 	// If set, model-specific suffixes will be appended
@@ -85,6 +87,14 @@ func (c *Config) getGeminiURL() string {
 func (c *Config) getFireworksURL() string {
 	if c.Gateway != "" {
 		return c.Gateway + "/_/gateway/fireworks/inference/v1"
+	}
+	return "" // use default from oai package
+}
+
+// getNeuralwattURL returns the Neuralwatt API URL, with gateway suffix if gateway is set
+func (c *Config) getNeuralwattURL() string {
+	if c.Gateway != "" {
+		return c.Gateway + "/_/gateway/neuralwatt/v1"
 	}
 	return "" // use default from oai package
 }
@@ -135,6 +145,22 @@ func All() []Model {
 				}
 				svc := &oai.Service{Model: oai.GLM4P6Fireworks, APIKey: config.FireworksAPIKey}
 				if url := config.getFireworksURL(); url != "" {
+					svc.ModelURL = url
+				}
+				return svc, nil
+			},
+		},
+		{
+			ID:              "qwen3-coder-neuralwatt",
+			Provider:        ProviderNeuralwatt,
+			Description:     "Qwen3 Coder 480B on Neuralwatt",
+			RequiredEnvVars: []string{"NEURALWATT_API_KEY"},
+			Factory: func(config *Config) (llm.Service, error) {
+				if config.NeuralwattAPIKey == "" {
+					return nil, fmt.Errorf("qwen3-coder-neuralwatt requires NEURALWATT_API_KEY")
+				}
+				svc := &oai.Service{Model: oai.Qwen3CoderNeuralwatt, APIKey: config.NeuralwattAPIKey}
+				if url := config.getNeuralwattURL(); url != "" {
 					svc.ModelURL = url
 				}
 				return svc, nil

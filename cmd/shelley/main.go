@@ -253,13 +253,14 @@ func setupToolSetConfig(llmProvider claudetool.LLMServiceProvider) claudetool.To
 // buildLLMConfig constructs LLMConfig from environment variables and optional config file
 func buildLLMConfig(logger *slog.Logger, configPath, terminalURL, defaultModel string) *server.LLMConfig {
 	llmCfg := &server.LLMConfig{
-		AnthropicAPIKey: os.Getenv("ANTHROPIC_API_KEY"),
-		OpenAIAPIKey:    os.Getenv("OPENAI_API_KEY"),
-		GeminiAPIKey:    os.Getenv("GEMINI_API_KEY"),
-		FireworksAPIKey: os.Getenv("FIREWORKS_API_KEY"),
-		TerminalURL:     terminalURL,
-		DefaultModel:    defaultModel,
-		Logger:          logger,
+		AnthropicAPIKey:  os.Getenv("ANTHROPIC_API_KEY"),
+		OpenAIAPIKey:     os.Getenv("OPENAI_API_KEY"),
+		GeminiAPIKey:     os.Getenv("GEMINI_API_KEY"),
+		FireworksAPIKey:  os.Getenv("FIREWORKS_API_KEY"),
+		NeuralwattAPIKey: os.Getenv("NEURALWATT_API_KEY"),
+		TerminalURL:      terminalURL,
+		DefaultModel:     defaultModel,
+		Logger:           logger,
 	}
 
 	if configPath != "" {
@@ -299,6 +300,9 @@ func buildLLMConfig(logger *slog.Logger, configPath, terminalURL, defaultModel s
 			}
 			if llmCfg.FireworksAPIKey == "" {
 				llmCfg.FireworksAPIKey = "implicit"
+			}
+			if llmCfg.NeuralwattAPIKey == "" {
+				llmCfg.NeuralwattAPIKey = "implicit"
 			}
 		}
 

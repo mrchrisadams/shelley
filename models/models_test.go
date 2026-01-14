@@ -36,6 +36,7 @@ func TestByID(t *testing.T) {
 		wantNil bool
 	}{
 		{id: "qwen3-coder-fireworks", wantID: "qwen3-coder-fireworks", wantNil: false},
+		{id: "qwen3-coder-neuralwatt", wantID: "qwen3-coder-neuralwatt", wantNil: false},
 		{id: "gpt-5", wantID: "gpt-5", wantNil: false},
 		{id: "claude-sonnet-4.5", wantID: "claude-sonnet-4.5", wantNil: false},
 		{id: "claude-haiku-4.5", wantID: "claude-haiku-4.5", wantNil: false},
@@ -101,6 +102,30 @@ func TestFactory(t *testing.T) {
 	}
 	if svc == nil {
 		t.Fatal("predictable Factory() returned nil service")
+	}
+}
+
+func TestNeuralwattFactory(t *testing.T) {
+	// Test factory fails without API key
+	cfg := &Config{}
+	m := ByID("qwen3-coder-neuralwatt")
+	if m == nil {
+		t.Fatal("qwen3-coder-neuralwatt model not found")
+	}
+
+	_, err := m.Factory(cfg)
+	if err == nil {
+		t.Error("Factory should fail without NEURALWATT_API_KEY")
+	}
+
+	// Test factory succeeds with API key
+	cfg.NeuralwattAPIKey = "test-key"
+	svc, err := m.Factory(cfg)
+	if err != nil {
+		t.Fatalf("Factory failed with API key: %v", err)
+	}
+	if svc == nil {
+		t.Fatal("Factory returned nil service")
 	}
 }
 
@@ -414,6 +439,10 @@ func TestConfigGetURLMethods(t *testing.T) {
 
 	if cfg.getFireworksURL() != "https://gateway.example.com/_/gateway/fireworks/inference/v1" {
 		t.Error("getFireworksURL did not return expected URL with gateway")
+	}
+
+	if cfg.getNeuralwattURL() != "https://gateway.example.com/_/gateway/neuralwatt/v1" {
+		t.Error("getNeuralwattURL did not return expected URL with gateway")
 	}
 }
 

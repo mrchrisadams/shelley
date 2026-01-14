@@ -62,12 +62,13 @@ type LLMProvider interface {
 func NewLLMServiceManager(cfg *LLMConfig, history *models.LLMRequestHistory) LLMProvider {
 	// Convert LLMConfig to models.Config
 	modelConfig := &models.Config{
-		AnthropicAPIKey: cfg.AnthropicAPIKey,
-		OpenAIAPIKey:    cfg.OpenAIAPIKey,
-		GeminiAPIKey:    cfg.GeminiAPIKey,
-		FireworksAPIKey: cfg.FireworksAPIKey,
-		Gateway:         cfg.Gateway,
-		Logger:          cfg.Logger,
+		AnthropicAPIKey:  cfg.AnthropicAPIKey,
+		OpenAIAPIKey:     cfg.OpenAIAPIKey,
+		GeminiAPIKey:     cfg.GeminiAPIKey,
+		FireworksAPIKey:  cfg.FireworksAPIKey,
+		NeuralwattAPIKey: cfg.NeuralwattAPIKey,
+		Gateway:          cfg.Gateway,
+		Logger:           cfg.Logger,
 	}
 
 	manager, err := models.NewManager(modelConfig, history)
